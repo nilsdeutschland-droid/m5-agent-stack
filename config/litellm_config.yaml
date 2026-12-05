@@ -1,0 +1,22 @@
+model_list:
+  - model_name: brain
+    litellm_params:
+      model: ollama/qwen2.5-coder:14b
+      api_base: http://localhost:11434
+  - model_name: executor
+    litellm_params:
+      model: ollama/qwen2.5-coder:7b
+      api_base: http://localhost:11434
+  - model_name: vision
+    litellm_params:
+      model: ollama/qwen2.5vl:7b
+      api_base: http://localhost:11434
+  - model_name: cloud-brain
+    litellm_params:
+      model: openrouter/deepseek/deepseek-r1:free
+      api_key: os.environ/OPENROUTER_API_KEY
+router_settings:
+  routing_strategy: simple-shuffle
+  fallbacks: [{"cloud-brain": ["brain"]}]
+  num_retries: 2
+  timeout: 30

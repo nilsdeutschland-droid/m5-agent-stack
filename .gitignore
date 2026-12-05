@@ -1,0 +1,6 @@
+.env
+logs/
+INSTALL_PROTOCOL.md
+.aider*
+__pycache__/
+.DS_Store
